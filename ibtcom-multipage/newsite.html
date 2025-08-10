@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBTCOM - Оптимизация бизнеса</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .company-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .company-info p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a6f);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(238, 90, 111, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(238, 90, 111, 0.4);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav-item a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item a:hover,
+        .nav-item a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-1px);
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            background: #e2e8f0;
+            padding: 1rem 0;
+        }
+
+        .breadcrumb-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .breadcrumb-list {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-item a {
+            color: #64748b;
+            text-decoration: none;
+        }
+
+        .breadcrumb-item a:hover {
+            color: #3b82f6;
+        }
+
+        .breadcrumb-separator {
+            color: #94a3b8;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 60vh;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-action {
+            background: rgba(255,255,255,0.2);
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-action:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-card h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .feature i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .feature h4 {
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        /* FAQ Styles */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .faq-question {
+            background: #f8fafc;
+            padding: 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #2d3748;
+            border: none;
+            width: 100%;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #e2e8f0;
+        }
+
+        .faq-answer {
+            padding: 1.5rem;
+            color: #4a5568;
+            display: none;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Partners */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            align-items: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .partner-logo {
+            text-align: center;
+            padding: 1rem;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #a0aec0;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            padding: 0.75rem;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-action {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-close:hover {
+            color: #000;
+        }
+
+        .modal h2 {
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .modal p {
+            margin-bottom: 2rem;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Шапка - написана один раз) -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="#" class="logo" onclick="showPage('home')">IBTCOM</a>
+                <div class="company-info">
+                    <h3>Компания Инновационных</h3>
+                    <p>Бизнес Технологий</p>
+                </div>
+            </div>
+            <div class="contact-info">
+                <p>+7(3822) 97-79-97<br>ibtcom@ibtcom.ru</p>
+                <button class="btn" onclick="openModal('callback')">Заказать звонок</button>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-container">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#" onclick="showPage('home')" id="nav-home">Главная</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('telephony')" id="nav-telephony">Телефония</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('software')" id="nav-software">Программное обеспечение</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('hardware')" id="nav-hardware">Аппаратное обеспечение</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('faq')" id="nav-faq">Вопросы</a></li>
+                    <li class="nav-item"><a href="#" onclick="showPage('contacts')" id="nav-contacts">Контакты</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <div class="breadcrumb-container">
+            <div class="breadcrumb-list" id="breadcrumbs">
+                <span class="breadcrumb-item"><a href="#" onclick="showPage('home')">Главная</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Главная страница -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>ОПТИМИЗИРУЕМ И СОКРАТИМ ВАШИ ЗАТРАТЫ</h1>
+                <p>Комплексные IT-решения для вашего бизнеса</p>
+                <div class="hero-actions">
+                    <a href="#" class="hero-action" onclick="showPage('telephony')">
+                        <i class="fas fa-phone"></i><br>
+                        Сократим затраты<br>на сотовую связь
+                    </a>
+                    <a href="#" class="hero-action" onclick="showPage('software')">
+                        <i class="fas fa-laptop-code"></i><br>
+                        Подберем и оптимизируем<br>программное обеспечение
+                    </a>
+                    <a href="#" class="hero-action" onclick="showPage('hardware')">
+                        <i class="fas fa-server"></i><br>
+                        Подберем и установим<br>аппаратное обеспечение
+                    </a>
+                </div>
+            </div>
+
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #2d3748;">Почему выбирают IBTCOM</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Экономия до 30%</h4>
+                    <p>Существенное снижение затрат на телекоммуникации</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h4>Быстрое подключение</h4>
+                    <p>Смена тарифа в течение 8 дней</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Надежность</h4>
+                    <p>Более 5 лет на рынке IT-технологий</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Только для бизнеса</h4>
+                    <p>Работаем исключительно с юридическими лицами</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница Телефония -->
+        <div id="telephony" class="page">
+            <div class="hero" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);">
+                <h1>Телефония и связь</h1>
+                <p>Сократим затраты на сотовую связь до 30%</p>
+                <button class="btn" onclick="openModal('telephony-form')" style="background: rgba(255,255,255,0.2);">Получить консультацию</button>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3><i class="fas fa-percentage"></i> Специальные корпоративные тарифы</h3>
+                    <p>Подключим к эксклюзивным тарифам для юридических лиц с существенными скидками</p>
+                    <button class="btn" onclick="openModal('tariff-form')">Узнать тарифы</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-phone-alt"></i> Сохранение номеров</h3>
+                    <p>Переход на новые тарифы без смены номеров телефонов</p>
+                    <button class="btn" onclick="openModal('number-form')">Сохранить номера</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-satellite"></i> Спутниковая связь</h3>
+                    <p>Организация магистральных каналов и спутниковой связи</p>
+                    <button class="btn" onclick="openModal('satellite-form')">Заказать услугу</button>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; margin: 2rem 0;">Как мы работаем</h3>
+            <div class="features">
+                <div class="feature">
+                    <span style="background: #667eea; color: white; border-radius: 50%; padding: 0.5rem 0.8rem; font-weight: bold;">1</span>
+                    <h4>Звонок или заявка</h4>
+                    <p>Позвоните нам или оставьте заявку</p>
+                </div>
+                <div class="feature">
+                    <span style="background: #667eea; color: white; border-radius: 50%; padding: 0.5rem 0.8rem; font-weight: bold;">2</span>
+                    <h4>Анализ затрат</h4>
+                    <p>Проанализируем затраты и подберем тариф</p>
+                </div>
+                <div class="feature">
+                    <span style="background: #667eea; color: white; border-radius: 50%; padding: 0.5rem 0.8rem; font-weight: bold;">3</span>
+                    <h4>Оформление</h4>
+                    <p>Подготовим пакет документов</p>
+                </div>
+                <div class="feature">
+                    <span style="background: #667eea; color: white; border-radius: 50%; padding: 0.5rem 0.8rem; font-weight: bold;">4</span>
+                    <h4>Подключение</h4>
+                    <p>Переведем на новый тариф за 8 дней</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница Программное обеспечение -->
+        <div id="software" class="page">
+            <div class="hero" style="background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);">
+                <h1>Программное обеспечение</h1>
+                <p>Подберем и оптимизируем ПО для вашего бизнеса</p>
+                <button class="btn" onclick="openModal('software-form')" style="background: rgba(255,255,255,0.2);">Получить консультацию</button>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3><i class="fas fa-comments"></i> Консалтинговые услуги</h3>
+                    <p>Профессиональные консультации по выбору ПО</p>
+                    <button class="btn" onclick="openModal('consulting-form')">Получить консультацию</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-download"></i> Выбор и установка ПО</h3>
+                    <p>Полный цикл: выбор, закупка, установка, настройка</p>
+                    <button class="btn" onclick="openModal('installation-form')">Заказать установку</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-sync-alt"></i> Обновления ПО</h3>
+                    <p>Отслеживание необходимых обновлений</p>
+                    <button class="btn" onclick="openModal('updates-form')">Настроить обновления</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-list"></i> Учет ПО</h3>
+                    <p>Ведение перечня существующего ПО</p>
+                    <button class="btn" onclick="openModal('inventory-form')">Организовать учет</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-cogs"></i> Система SAM</h3>
+                    <p>Организация системы управления программным обеспечением</p>
+                    <button class="btn" onclick="openModal('sam-form')">Внедрить SAM</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-code"></i> Программирование</h3>
+                    <p>Разработка индивидуальных программных решений</p>
+                    <button class="btn" onclick="openModal('programming-form')">Заказать разработку</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-globe"></i> Web-технологии</h3>
+                    <p>MS SharePoint, MS IIS, Apache, Nginx</p>
+                    <button class="btn" onclick="openModal('web-form')">Настроить веб-сервер</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-network-wired"></i> Интернет-шлюзы</h3>
+                    <p>Программные шлюзы в сеть Интернет</p>
+                    <button class="btn" onclick="openModal('gateway-form')">Настроить шлюз</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-folder"></i> Файловые серверы</h3>
+                    <p>Настройка и администрирование файловых серверов</p>
+                    <button class="btn" onclick="openModal('fileserver-form')">Настроить сервер</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-database"></i> Базы данных</h3>
+                    <p>Работа с базами данных всех типов</p>
+                    <button class="btn" onclick="openModal('database-form')">Настроить БД</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-envelope"></i> Почтовые системы</h3>
+                    <p>Настройка корпоративной почтовой системы</p>
+                    <button class="btn" onclick="openModal('email-form')">Настроить почту</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-hdd"></i> Сетевые хранилища</h3>
+                    <p>Настройка систем хранения данных</p>
+                    <button class="btn" onclick="openModal('storage-form')">Настроить хранилище</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-tv"></i> Системы визуализации</h3>
+                    <p>Установка и настройка систем отображения информации</p>
+                    <button class="btn" onclick="openModal('visualization-form')">Установить систему</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-shield"></i> Системы безопасности</h3>
+                    <p>Комплексные решения по информационной безопасности</p>
+                    <button class="btn" onclick="openModal('security-form')">Обеспечить безопасность</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-desktop"></i> Удаленные рабочие столы</h3>
+                    <p>Службы удаленных рабочих столов</p>
+                    <button class="btn" onclick="openModal('remote-form')">Настроить RDP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Страница Аппаратное обеспечение -->
+        <div id="hardware" class="page">
+            <div class="hero" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <h1>Аппаратное обеспечение</h1>
+                <p>Подберем и произведем монтаж аппаратного обеспечения</p>
+                <button class="btn" onclick="openModal('hardware-form')" style="background: rgba(255,255,255,0.2);">Получить консультацию</button>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3><i class="fas fa-handshake"></i> Консалтинговые услуги</h3>
+                    <p>Бесплатные консультации по выбору оборудования</p>
+                    <button class="btn" onclick="openModal('hardware-consulting-form')">Получить консультацию</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-tools"></i> Монтаж оборудования</h3>
+                    <p>Выбор, закупка, монтаж и настройка аппаратного обеспечения</p>
+                    <button class="btn" onclick="openModal('hardware-install-form')">Заказать монтаж</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-video"></i> Видеонаблюдение</h3>
+                    <p>Организация систем видеонаблюдения</p>
+                    <button class="btn" onclick="openModal('cctv-form')">Установить видеонаблюдение</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-network-wired"></i> Локальные сети</h3>
+                    <p>Построение и проектирование локальных вычислительных сетей</p>
+                    <button class="btn" onclick="openModal('network-form')">Построить сеть</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-phone-volume"></i> Работа с АТС</h3>
+                    <p>Настройка и эксплуатация телефонных станций</p>
+                    <button class="btn" onclick="openModal('ats-form')">Настроить АТС</button>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-key"></i> Контроль доступа</h3>
+                    <p>Монтаж систем контроля и учета доступа</p>
+                    <button class="btn" onclick="openModal('access-form')">Установить СКУД</button>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; margin-top: 2rem;">
+                <p style="color: #4a5568; font-size: 1.1rem; font-style: italic;">
+                    Компания предоставляет бесплатные консалтинговые услуги при выборе аппаратного обеспечения
+                    и предлагает пакеты программ в зависимости от функции сотрудника
+                </p>
+            </div>
+        </div>
+
+        <!-- Страница FAQ -->
+        <div id="faq" class="page">
+            <div class="hero" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2d3748;">
+                <h1>Часто задаваемые вопросы</h1>
+                <p>Ответы на самые популярные вопросы наших клиентов</p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Работаете ли вы с частными лицами? <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        К сожалению, мы работаем только с юридическими лицами
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Занимаетесь ли вы спутниковой связью? <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Да, мы готовы предложить любые отраслевые решения, вплоть до организации магистральных каналов.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Какие формы оплаты принимаете? <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Мы принимаем к оплате только безналичный расчёт
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Как долго вы работаете? <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Организация работает на рынке информационных технологий более 5 лет.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Как долго действуют тарифы, которые вы предлагаете? <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        У тарифных планов нет сроков действия. Согласно законодательству сотовый оператор не может менять условия тарифного плана, на который вы уже подключились ранее.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Бывало ли, что клиенты жаловались на качество ваших работ? <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Нет. Были замечания по графику работы. Но это выбор нашей компании. Мы стараемся уважать личную жизнь наших клиентов и сотрудников, и поэтому работаем только с 9:00 до 18:00
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Что необходимо для перехода на новые тарифы телефонии? <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Для организаций достаточно прислать заявку на адрес электронной почты со своими реквизитами и информацией о имеющихся абонентах (номера, операторы, затраты, ФИО абонентов)
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" onclick="openModal('question-form')">Задать свой вопрос</button>
+            </div>
+        </div>
+
+        <!-- Страница Контакты -->
+        <div id="contacts" class="page">
+            <div class="hero" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h1>Контакты</h1>
+                <p>Свяжитесь с нами удобным способом</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                <div class="service-card">
+                    <h3><i class="fas fa-phone"></i> Телефон</h3>
+                    <p style="font-size: 1.2rem; color: #667eea; font-weight: bold;">+7(3822) 97-79-97</p>
+                    <p>Звоните с 9:00 до 18:00</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-envelope"></i> Email</h3>
+                    <p style="font-size: 1.2rem; color: #667eea; font-weight: bold;">ibtcom@ibtcom.ru</p>
+                    <p>Ответим в течение 2 часов</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fab fa-telegram"></i> Telegram</h3>
+                    <p><a href="https://t.me/ibtcom" target="_blank" style="color: #667eea; font-weight: bold;">@ibtcom</a></p>
+                    <p>Быстрая связь через мессенджер</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h3>Отправить сообщение</h3>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Имя *</label>
+                        <input type="text" id="contact-name" name="name" required pattern="[A-Za-zА-Яа-яЁё\s]+" placeholder="Введите ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-phone">Телефон *</label>
+                        <input type="tel" id="contact-phone" name="phone" required pattern="^\+?[78][-\(]?\d{3}\)?-?\d{3}-?\d{2}-?\d{2}$" placeholder="Введите ваш номер телефона">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">E-mail *</label>
+                        <input type="email" id="contact-email" name="email" required placeholder="Введите ваш e-mail">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Сообщение</label>
+                        <textarea id="contact-message" name="message" rows="4" placeholder="Введите ваше сообщение"></textarea>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" required>
+                            <span style="font-size: 0.9rem;">Я согласен с <a href="#" style="color: #667eea;">Политикой конфиденциальности</a></span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Страница с партнерами -->
+        <div id="partners" class="page">
+            <div class="hero" style="background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%); color: #2d3748;">
+                <h1>Наши партнеры</h1>
+                <p>Работаем с ведущими компаниями отрасли</p>
+            </div>
+
+            <div class="partners-grid">
+                <div class="partner-logo">
+                    <i class="fab fa-microsoft" style="font-size: 3rem; color: #00A1F1;"></i>
+                    <h4>Microsoft</h4>
+                </div>
+                <div class="partner-logo">
+                    <i class="fab fa-apple" style="font-size: 3rem; color: #007AFF;"></i>
+                    <h4>Apple</h4>
+                </div>
+                <div class="partner-logo">
+                    <i class="fab fa-google" style="font-size: 3rem; color: #4285F4;"></i>
+                    <h4>Google</h4>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-server" style="font-size: 3rem; color: #FF6B6B;"></i>
+                    <h4>Oracle</h4>
+                </div>
+                <div class="partner-logo">
+                    <i class="fab fa-aws" style="font-size: 3rem; color: #FF9900;"></i>
+                    <h4>Amazon AWS</h4>
+                </div>
+                <div class="partner-logo">
+                    <i class="fas fa-cloud" style="font-size: 3rem; color: #0078D4;"></i>
+                    <h4>Azure</h4>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (Футер - написан один раз) -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>IBTCOM</h3>
+                    <p>Компания Инновационных Бизнес Технологий</p>
+                    <p>ИНН 7017275599/КПП 701701001</p>
+                    <div class="social-links">
+                        <a href="https://t.me/ibtcom" target="_blank"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Услуги</h3>
+                    <a href="#" onclick="showPage('telephony')">Телефония и связь</a>
+                    <a href="#" onclick="showPage('software')">Программное обеспечение</a>
+                    <a href="#" onclick="showPage('hardware')">Аппаратное обеспечение</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Информация</h3>
+                    <a href="#" onclick="showPage('faq')">Часто задаваемые вопросы</a>
+                    <a href="#" onclick="showPage('contacts')">Контакты</a>
+                    <a href="#" onclick="showPage('partners')">Наши партнеры</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>+7 (3822) 97-79-97</p>
+                    <p>ibtcom@ibtcom.ru</p>
+                    <p>Время работы: 9:00 - 18:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2010-2025, ООО «Компания Инновационных Бизнес Технологий». Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальные окна -->
+    
+    <!-- Модальное окно "Заказать звонок" -->
+    <div id="callback-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('callback-modal')">&times;</span>
+            <h2>Заказать звонок</h2>
+            <p>Оставьте заявку и наши менеджеры свяжутся с вами в ближайшее время</p>
+            <form onsubmit="submitForm(event, 'callback')">
+                <div class="form-group">
+                    <label for="callback-name">Имя *</label>
+                    <input type="text" id="callback-name" name="name" required pattern="[A-Za-zА-Яа-яЁё\s]+" placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="callback-phone">Телефон *</label>
+                    <input type="tel" id="callback-phone" name="phone" required pattern="^\+?[78][-\(]?\d{3}\)?-?\d{3}-?\d{2}-?\d{2}$" placeholder="Введите ваш номер телефона">
+                </div>
+                <div class="form-group">
+                    <label for="callback-email">E-mail *</label>
+                    <input type="email" id="callback-email" name="email" required placeholder="Введите ваш e-mail">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" required>
+                        <span style="font-size: 0.9rem;">Я согласен с Политикой конфиденциальности</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Заказать звонок</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Универсальное модальное окно для форм -->
+    <div id="universal-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('universal-modal')">&times;</span>
+            <h2 id="modal-title">Оставить заявку</h2>
+            <p id="modal-description">Оставьте заявку и наши менеджеры свяжутся с вами в ближайшее время</p>
+            <form onsubmit="submitForm(event, 'universal')">
+                <div class="form-group">
+                    <label for="universal-name">Имя *</label>
+                    <input type="text" id="universal-name" name="name" required pattern="[A-Za-zА-Яа-яЁё\s]+" placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="universal-phone">Телефон *</label>
+                    <input type="tel" id="universal-phone" name="phone" required pattern="^\+?[78][-\(]?\d{3}\)?-?\d{3}-?\d{2}-?\d{2}$" placeholder="Введите ваш номер телефона">
+                </div>
+                <div class="form-group">
+                    <label for="universal-email">E-mail *</label>
+                    <input type="email" id="universal-email" name="email" required placeholder="Введите ваш e-mail">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" required>
+                        <span style="font-size: 0.9rem;">Я согласен с Политикой конфиденциальности</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;" id="modal-submit-btn">Оставить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно для вопросов -->
+    <div id="question-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('question-modal')">&times;</span>
+            <h2>Задать вопрос</h2>
+            <p>Оставьте ваш вопрос и наши специалисты ответят в ближайшее время</p>
+            <form onsubmit="submitForm(event, 'question')">
+                <div class="form-group">
+                    <label for="question-name">Имя *</label>
+                    <input type="text" id="question-name" name="name" required pattern="[A-Za-zА-Яа-яЁё\s]+" placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="question-phone">Телефон *</label>
+                    <input type="tel" id="question-phone" name="phone" required pattern="^\+?[78][-\(]?\d{3}\)?-?\d{3}-?\d{2}-?\d{2}$" placeholder="Введите ваш номер телефона">
+                </div>
+                <div class="form-group">
+                    <label for="question-email">E-mail *</label>
+                    <input type="email" id="question-email" name="email" required placeholder="Введите ваш e-mail">
+                </div>
+                <div class="form-group">
+                    <label for="question-text">Вопрос *</label>
+                    <textarea id="question-text" name="question" required rows="4" placeholder="Введите ваш вопрос"></textarea>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" required>
+                        <span style="font-size: 0.9rem;">Я согласен с Политикой конфиденциальности</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Задать вопрос</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно успешной отправки -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <span class="modal-close" onclick="closeModal('success-modal')">&times;</span>
+            <h2 style="color: #10b981;">Спасибо за вашу заявку!</h2>
+            <p>Мы скоро свяжемся с вами!</p>
+            <i class="fas fa-check-circle" style="font-size: 4rem; color: #10b981; margin: 1rem 0;"></i>
+        </div>
+    </div>
+
+    <script>
+        // Данные страниц для хлебных крошек
+        const pageData = {
+            'home': { title: 'Главная', parent: null },
+            'telephony': { title: 'Телефония и связь', parent: 'home' },
+            'software': { title: 'Программное обеспечение', parent: 'home' },
+            'hardware': { title: 'Аппаратное обеспечение', parent: 'home' },
+            'faq': { title: 'Вопросы и ответы', parent: 'home' },
+            'contacts': { title: 'Контакты', parent: 'home' },
+            'partners': { title: 'Наши партнеры', parent: 'home' }
+        };
+
+        let currentPage = 'home';
+
+        // Функция переключения страниц
+        function showPage(pageId) {
+            // Скрываем все страницы
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Показываем нужную страницу
+            document.getElementById(pageId).classList.add('active');
+            
+            // Обновляем активный элемент навигации
+            document.querySelectorAll('.nav-item a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById(`nav-${pageId}`).classList.add('active');
+            
+            // Обновляем хлебные крошки
+            updateBreadcrumbs(pageId);
+            
+            // Прокручиваем к началу страницы
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            currentPage = pageId;
+        }
+
+        // Функция обновления хлебных крошек
+        function updateBreadcrumbs(pageId) {
+            const breadcrumbsContainer = document.getElementById('breadcrumbs');
+            const page = pageData[pageId];
+            
+            if (!page) return;
+            
+            let breadcrumbsHtml = '';
+            
+            // Строим путь от корня до текущей страницы
+            function buildBreadcrumbs(currentPageId) {
+                const currentPage = pageData[currentPageId];
+                if (!currentPage) return [];
+                
+                if (currentPage.parent) {
+                    const parentBreadcrumbs = buildBreadcrumbs(currentPage.parent);
+                    return [...parentBreadcrumbs, { id: currentPageId, title: currentPage.title }];
+                } else {
+                    return [{ id: currentPageId, title: currentPage.title }];
+                }
+            }
+            
+            const breadcrumbs = buildBreadcrumbs(pageId);
+            
+            breadcrumbsHtml = breadcrumbs.map((crumb, index) => {
+                if (index === breadcrumbs.length - 1) {
+                    // Последний элемент - не ссылка
+                    return `<span class="breadcrumb-item" style="color: #2d3748; font-weight: 500;">${crumb.title}</span>`;
+                } else {
+                    return `<span class="breadcrumb-item"><a href="#" onclick="showPage('${crumb.id}')">${crumb.title}</a></span>`;
+                }
+            }).join('<span class="breadcrumb-separator">→</span>');
+            
+            breadcrumbsContainer.innerHTML = breadcrumbsHtml;
+        }
+
+        // Функции для работы с модальными окнами
+        function openModal(modalType) {
+            let modal, title, description, buttonText;
+            
+            switch(modalType) {
+                case 'callback':
+                    modal = document.getElementById('callback-modal');
+                    break;
+                case 'question-form':
+                    modal = document.getElementById('question-modal');
+                    break;
+                default:
+                    modal = document.getElementById('universal-modal');
+                    // Настраиваем заголовок и описание в зависимости от типа
+                    title = getModalTitle(modalType);
+                    description = getModalDescription(modalType);
+                    buttonText = getModalButtonText(modalType);
+                    
+                    document.getElementById('modal-title').textContent = title;
+                    document.getElementById('modal-description').textContent = description;
+                    document.getElementById('modal-submit-btn').textContent = buttonText;
+                    break;
+            }
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Функции для получения текста модальных окон
+        function getModalTitle(modalType) {
+            const titles = {
+                'telephony-form': 'Консультация по телефонии',
+                'tariff-form': 'Узнать о тарифах',
+                'software-form': 'Консультация по ПО',
+                'hardware-form': 'Консультация по оборудованию',
+                'default': 'Оставить заявку'
+            };
+            return titles[modalType] || titles['default'];
+        }
+
+        function getModalDescription(modalType) {
+            const descriptions = {
+                'telephony-form': 'Получите консультацию по вопросам телефонии и экономии на связи',
+                'software-form': 'Получите консультацию по выбору и внедрению программного обеспечения',
+                'hardware-form': 'Получите консультацию по аппаратному обеспечению',
+                'default': 'Оставьте заявку и наши менеджеры свяжутся с вами в ближайшее время'
+            };
+            return descriptions[modalType] || descriptions['default'];
+        }
+
+        function getModalButtonText(modalType) {
+            const buttonTexts = {
+                'telephony-form': 'Получить консультацию',
+                'software-form': 'Получить консультацию',
+                'hardware-form': 'Получить консультацию',
+                'default': 'Оставить заявку'
+            };
+            return buttonTexts[modalType] || buttonTexts['default'];
+        }
+
+        // Функция отправки форм
+        function submitForm(event, formType) {
+            event.preventDefault();
+            
+            // Здесь можно добавить реальную отправку данных на сервер
+            console.log('Отправка формы типа:', formType);
+            
+            // Закрываем текущее модальное окно
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+            
+            // Показываем окно успеха
+            document.getElementById('success-modal').style.display = 'block';
+            
+            // Сбрасываем форму
+            event.target.reset();
+        }
+
+        // Функция для FAQ
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (answer.classList.contains('active')) {
+                answer.classList.remove('active');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Закрываем все другие FAQ
+                document.querySelectorAll('.faq-answer.active').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelectorAll('.faq-question i').forEach(icon => {
+                    icon.style.transform = 'rotate(0deg)';
+                });
+                
+                // Открываем текущий
+                answer.classList.add('active');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Обработка формы контактов
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Показываем окно успеха
+            document.getElementById('success-modal').style.display = 'block';
+            
+            // Сбрасываем форму
+            this.reset();
+        });
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Показываем главную страницу и обновляем хлебные крошки
+            showPage('home');
+            
+            // Устанавливаем активную ссылку в навигации
+            document.getElementById('nav-home').classList.add('active');
+        });
+
+        // Плавное появление элементов при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Применяем анимацию к карточкам сервисов
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.service-card, .feature');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
